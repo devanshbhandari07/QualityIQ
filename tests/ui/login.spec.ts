@@ -2,7 +2,7 @@ import {test , expect} from '@playwright/test'
 
 test.describe('Login',()=>{
 
-    test('valid user can login', async({page})=>{
+    test('TC-LOGIN-001: Valid user can login',{tag:['@smoke','@regression','@ui']},async({page})=>{
 
         await page.goto('https://www.saucedemo.com/');
         await page.getByPlaceholder('Username').fill('standard_user');
