@@ -1,5 +1,5 @@
 import {test , expect} from '@playwright/test'
-test ('Get post 1 returns a response', async({request})=>{
+test ('TC-API-POSTS-001: GET exisitng post returns the post', {tag:['@smoke','@regression','@api']},async({request})=>{
 
     const response  = await request.get('https://jsonplaceholder.typicode.com/posts/1');
 
