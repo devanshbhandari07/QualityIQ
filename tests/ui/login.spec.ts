@@ -12,15 +12,56 @@ test.describe('Login', () => {
     await expect(page.locator('[data-test="title"]')).toHaveText('Products');
   });
 
-  test('TC-LOGIN-002: Login refused with wrong password',{tag: ['@smoke','@regression','@ui']},async({page})=>{
+  test('TC-LOGIN-002: Login refused with wrong password',{tag: ['@regression','@ui']},async({page})=>{
 
     const loginpage = new LoginPage(page);
 
     await loginpage.goto();
 
     await loginpage.login('standard_user','xyz');
-    await expect(page.locator('[data-test="error"]')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+    await expect(loginpage.errorMessage).toHaveText('Epic sadface: Username and password do not match any user in this service');
 
   });
+
+  test('TC-LOGIN-003: Login refused with unknown username', {tag:['@regression', '@ui']}, async({page})=>{
+
+    const loginpage = new LoginPage(page);
+
+    await loginpage.goto();
+    await loginpage.login('xyz','secret_sauce');
+    await expect(loginpage.errorMessage).toHaveText('Epic sadface: Username and password do not match any user in this service');
+    
+  });
+
+  test('TC-LOGIN-004: Locked-out user cannot log in',{tag:['@regression','@ui']}, async ({page})=>{
+
+    const loginpage = new LoginPage(page);
+
+    await loginpage.goto()
+    await loginpage.login('locked_out_user','secret_sauce');
+    await expect(loginpage.errorMessage).toHaveText('Epic sadface: Sorry, this user has been locked out.');
+
+  });
+
+  test('TC-LOGIN-005:	Login refused with empty username',{tag:['@regression','@ui']},async({page})=>{
+
+    const loginpage = new LoginPage(page);
+
+    await loginpage.goto();
+    await loginpage.login('','secret_sauce');
+
+    await expect(loginpage.errorMessage).toHaveText('Epic sadface: Username is required');
+
+  });
+
+  test('TC-LOGIN-006:	Login refused with empty password',{tag:['@regression','@ui']}, async({page})=>{
+
+    const loginpage = new LoginPage(page);
+    await loginpage.goto();
+    await loginpage.login('standard_user','');
+    await expect(loginpage.errorMessage).toHaveText('Epic sadface: Password is required');
+
+  });
+
 
 });
