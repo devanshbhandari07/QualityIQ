@@ -17,7 +17,7 @@ test.describe('Authentication', () => {
         const accountPage = new AccountPage(page);
 
         await expect(accountPage.title).toHaveText('My account');
-        await expect(accountPage.navbar).toContainText('Jane Doe');
+        await expect(accountPage.navMenu).toContainText('Jane Doe');
 
     });
 
@@ -87,11 +87,11 @@ test.describe('Authentication', () => {
         await loginPage.login('customer@practicesoftwaretesting.com', 'welcome01');
 
         const accountPage = new AccountPage(page);
-        await accountPage.signOut();I
+        await accountPage.signOut();
 
         await expect(loginPage.page).toHaveURL('/auth/login');
         await expect(accountPage.signInLink).toBeVisible();
-        await expect(accountPage.navbar).not.toBeVisible();
+        await expect(accountPage.navMenu).not.toBeVisible();
 
     });
 
