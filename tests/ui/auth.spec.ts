@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test'
 import { AccountPage } from '../../pages/AccountPage'
 import { LoginPage } from '../../pages/LoginPage'
 import { DashboardPage } from '../../pages/DashboardPage';
+import { users } from '../../test-data/users'; 
+import { invalidlogin } from '../../test-data/users';
 
 
 test.describe('Authentication', () => {
@@ -10,14 +12,14 @@ test.describe('Authentication', () => {
 
         const loginPage = new LoginPage(page);
         await loginPage.goto();
-        await loginPage.login('customer@practicesoftwaretesting.com', 'welcome01');
+        await loginPage.login(users.customer.email, users.customer.password);
 
         await expect(page).toHaveURL('/account');
 
         const accountPage = new AccountPage(page);
 
         await expect(accountPage.title).toHaveText('My account');
-        await expect(accountPage.navMenu).toContainText('Jane Doe');
+        await expect(accountPage.navMenu).toContainText(users.customer.name);
 
     });
 
@@ -26,7 +28,7 @@ test.describe('Authentication', () => {
         const loginPage = new LoginPage(page);
         await loginPage.goto();
 
-        await loginPage.login('admin@practicesoftwaretesting.com', 'welcome01');
+        await loginPage.login(users.admin.email, users.admin.password);
         await expect(page).toHaveURL('/admin/dashboard');
 
         const dashboardPage = new DashboardPage(page);
@@ -41,7 +43,7 @@ test.describe('Authentication', () => {
 
         const loginPage = new LoginPage(page);
         await loginPage.goto();
-        await loginPage.login('customer@practicesoftwaretesting.com', 'xyz');
+        await loginPage.login(users.customer2.email, invalidlogin.wrongPassword);
 
         await expect(loginPage.loginError).toHaveText('Invalid email or password');
         await expect(loginPage.page).toHaveURL('/auth/login');
@@ -51,7 +53,7 @@ test.describe('Authentication', () => {
 
         const loginPage = new LoginPage(page);
         await loginPage.goto();
-        await loginPage.login('abcdefg@gmail.com', 'welcome01');
+        await loginPage.login(invalidlogin.unregisteredEmail,invalidlogin.wrongPassword);
 
         await expect(loginPage.loginError).toHaveText('Invalid email or password');
         await expect(loginPage.page).toHaveURL('/auth/login');
@@ -74,7 +76,7 @@ test.describe('Authentication', () => {
 
         const loginPage = new LoginPage(page);
         await loginPage.goto();
-        await loginPage.login('xyz', 'welcome01');
+        await loginPage.login(invalidlogin.invalidEmailFormat, invalidlogin.wrongPassword);
 
         await expect(loginPage.emailError).toHaveText('Email format is invalid');
         await expect(loginPage.page).toHaveURL('/auth/login');
@@ -84,7 +86,7 @@ test.describe('Authentication', () => {
 
         const loginPage = new LoginPage(page);
         await loginPage.goto();
-        await loginPage.login('customer@practicesoftwaretesting.com', 'welcome01');
+        await loginPage.login(users.customer.email,users.customer.password);
 
         const accountPage = new AccountPage(page);
         await accountPage.signOut();
