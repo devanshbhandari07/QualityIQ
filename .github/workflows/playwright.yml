@@ -21,6 +21,15 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Set up QEMU (run ARM images)
+      uses: docker/setup-qemu-action@v3
+    - name: Start Toolshop in Docker
+      run: |
+        git clone --depth 1 https://github.com/testsmith-io/practice-software-testing.git toolshop
+        cd toolshop
+        docker compose -f docker-compose.prod.yml up -d
     - name: Run Playwright tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
