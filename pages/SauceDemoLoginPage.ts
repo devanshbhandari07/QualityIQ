@@ -1,6 +1,6 @@
 import {type Page, type Locator} from '@playwright/test'
 
-export class LoginPage{
+export class SauceDemoLoginPage{
 
     readonly page: Page;
     readonly usernameInput: Locator;

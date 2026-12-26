@@ -1,12 +1,30 @@
-# QualityIQ Requirements
+# Requirements
 
-Requirements are derived from the observed behaviour of the demo applications, as no official specifications are available.
+Application under test: **Toolshop (Practice Software Testing), Sprint 5**, https://practicesoftwaretesting.com
+
+There is no official specification. Requirements are derived from observed behaviour and verified on the live site (2026-12-13). Requirements describe behaviour in general; exact messages go in the test cases' expected results.
+
+## Authentication (login)
 
 | ID | Area | Requirement | Priority |
 | --- | --- | --- | --- |
-| REQ-LOGIN-01 | Login | A registered user with valid credentials can log in and is taken to the Products page. | High |
-| REQ-LOGIN-02 | Login | When a user enters an invalid username or password, login is refused and an error message is shown. | High |
-| REQ-LOGIN-03 | Login | A locked-out user cannot log in and is shown a message saying the account is locked. | High |
-| REQ-LOGIN-04 | Login | Login is refused with an error message when the username or password is left empty. | Medium |
-| REQ-API-POSTS-01 | API: Posts | Requesting an existing post returns status 200 with the post's id, userId, title and body. | High |
-| REQ-API-POSTS-02 | API: Posts | Requesting a post that does not exist returns status 404. | Medium |
+| REQ-AUTH-01 | Authentication | A registered customer can log in with a valid email and password and is taken to their account page. | High |
+| REQ-AUTH-02 | Authentication | An admin user can log in and is taken to the admin dashboard, not the customer account page. | High |
+| REQ-AUTH-03 | Authentication | Login is refused for invalid credentials (wrong password or unregistered email); an error is shown and the user stays on the login page. | High |
+| REQ-AUTH-04 | Authentication | The login form validates its fields before submitting: email and password are required, and the email must be in a valid format. | Medium |
+| REQ-AUTH-05 | Authentication | A logged-in user can sign out, after which they are no longer logged in. | High |
+
+## Future (out of scope for this phase)
+
+- Registration (`/auth/register`)
+- Forgot password
+- Account lockout after repeated failed logins
+- Social sign-in (Google) and two-factor authentication (TOTP)
+
+---
+
+## Archived: Sauce Demo and JSONPlaceholder (learning phase)
+
+Kept for traceability. These requirements belong to the learning phase and will be removed together with their tests once the Toolshop equivalents exist.
+
+<!-- Paste the existing REQ-LOGIN-xx and REQ-API-POSTS-xx rows here, unchanged. -->
