@@ -7,7 +7,7 @@ on:
   schedule:
     - cron: '0 2 * * *'
   workflow_dispatch:
-    
+
 jobs:
   test:
     timeout-minutes: 60
@@ -21,6 +21,25 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
+    - name: Set up QEMU (run ARM images)
+      uses: docker/setup-qemu-action@v3
+    - name: Start Toolshop in Docker
+      run: |
+        git clone --depth 1 https://github.com/testsmith-io/practice-software-testing.git toolshop
+        cd toolshop
+        docker compose -f docker-compose.prod.yml up -d
+    - name: Seed Toolshop database
+      run: |
+        docker exec -u root toolshop-laravel-api-1 sh -c "chmod -R 777 storage bootstrap/cache"
+        for i in $(seq 1 30); do
+          docker exec toolshop-laravel-api-1 php artisan migrate:fresh --seed && break
+          echo "Database not ready yet, retrying in 5 seconds..."
+          sleep 5
+        done
+    - name: Wait for Toolshop to respond
+      run: |
+        curl --retry 30 --retry-delay 5 --retry-all-errors -sf http://localhost:8091/products > /dev/null
+        curl --retry 30 --retry-delay 5 --retry-all-errors -sf http://localhost:4200 > /dev/null
     - name: Run Playwright tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
@@ -35,3 +54,9 @@ jobs:
         name: test-results-json
         path: test-results/results.json
         retention-days: 30
+    - name: Show Toolshop containers and logs (on failure)
+      if: ${{ failure() }}
+      run: |
+        docker ps -a
+        cd toolshop
+        docker compose -f docker-compose.prod.yml logs --tail 50

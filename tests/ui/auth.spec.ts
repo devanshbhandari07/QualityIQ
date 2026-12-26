@@ -7,7 +7,6 @@ import { DashboardPage } from '../../pages/DashboardPage';
 test.describe('Authentication', () => {
 
     test('TC-AUTH-001: Customer logs in with valid credentials', { tag: ['@smoke', '@ui', '@regression'] }, async ({ page }) => {
-        test.skip(!!process.env.CI, 'Cloudflare bot check blocks /account in CI; fix: run Toolshop in Docker');
 
         const loginPage = new LoginPage(page);
         await loginPage.goto();
@@ -23,7 +22,6 @@ test.describe('Authentication', () => {
     });
 
     test('TC-AUTH-002: Admin logs in and lands on the dashboard', { tag: ['@smoke','@regression', '@ui'] }, async ({ page }) => {
-        test.skip(!!process.env.CI, 'Cloudflare bot check blocks /account in CI; fix: run Toolshop in Docker');
 
         const loginPage = new LoginPage(page);
         await loginPage.goto();
@@ -83,7 +81,6 @@ test.describe('Authentication', () => {
     });
 
     test('TC-AUTH-007: Logged-in user can sign out', { tag: ['@regression', '@ui'] }, async ({ page }) => {
-        test.skip(!!process.env.CI, 'Cloudflare bot check blocks /account in CI; fix: run Toolshop in Docker');
 
         const loginPage = new LoginPage(page);
         await loginPage.goto();
