@@ -106,5 +106,7 @@ These tests are skipped in CI only (`test.skip(!!process.env.CI, ...)`) and stil
 
 **V3 Autonomous:** AI-assisted test generation from user stories (user story, Gherkin, human review, Playwright tests), with evaluation against seeded bugs.
 
+Current status and checklist: see the [progress tracker](docs/PROGRESS.md).
+
 ## Author
 Devansh Bhandari, QA engineer, London
