@@ -6,7 +6,6 @@ import { users } from '../../test-data/users';
 import { invalidlogin } from '../../test-data/users';
 import { createUser } from '../../helpers/users-api';
 import { request } from 'node:http';
-import { request } from 'http';      // or 'https' / 'node:http'
 
 test.describe('Authentication', () => {
 
