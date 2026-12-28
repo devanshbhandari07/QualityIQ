@@ -4,7 +4,9 @@ import { LoginPage } from '../../pages/LoginPage'
 import { DashboardPage } from '../../pages/DashboardPage';
 import { users } from '../../test-data/users'; 
 import { invalidlogin } from '../../test-data/users';
-
+import { createUser } from '../../helpers/users-api';
+import { request } from 'node:http';
+import { request } from 'http';      // or 'https' / 'node:http'
 
 test.describe('Authentication', () => {
 
@@ -39,11 +41,13 @@ test.describe('Authentication', () => {
 
     });
 
-    test('TC-AUTH-003: Login refused with wrong password', { tag: ['@ui', '@regression'] }, async ({ page }) => {
+    test('TC-AUTH-003: Login refused with wrong password', { tag: ['@ui', '@regression'] }, async ({ page,request }) => {
+
+        const user = await createUser(request);
 
         const loginPage = new LoginPage(page);
         await loginPage.goto();
-        await loginPage.login(users.customer2.email, invalidlogin.wrongPassword);
+        await loginPage.login(user.email, invalidlogin.wrongPassword);
 
         await expect(loginPage.loginError).toHaveText('Invalid email or password');
         await expect(loginPage.page).toHaveURL('/auth/login');
