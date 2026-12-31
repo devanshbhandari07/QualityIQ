@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { AccountPage } from '../../pages/AccountPage'
 import { LoginPage } from '../../pages/LoginPage'
 import { DashboardPage } from '../../pages/DashboardPage';
-import { users } from '../../test-data/users'; 
+import { loginRules, users } from '../../test-data/users'; 
 import { invalidlogin } from '../../test-data/users';
 import { createUser } from '../../helpers/users-api';
 
@@ -96,6 +96,27 @@ test.describe('Authentication', () => {
         await expect(loginPage.page).toHaveURL('/auth/login');
         await expect(accountPage.signInLink).toBeVisible();
         await expect(accountPage.navMenu).not.toBeVisible();
+
+    });
+
+    test('TC-AUTH-008:  Account locks after repeated failed logins',{tag: ['@regression', '@ui']}, async({page , request})=>{
+
+        const loginPage = new LoginPage(page);
+        const user = await createUser(request);
+
+        await loginPage.goto();
+        
+        for(let attempt =1; attempt<=loginRules.maxFailedAttempts; attempt++){
+
+            await loginPage.login(user.email,invalidlogin.wrongPassword);
+            await expect(loginPage.loginError).toHaveText('Invalid email or password');
+
+        }
+        await loginPage.login(user.email,invalidlogin.wrongPassword);
+        await expect(loginPage.loginError).toHaveText('Account locked, too many failed attempts. Please contact the administrator.');
+
+        await loginPage.login(user.email,user.password);
+        await expect(loginPage.loginError).toHaveText('Account locked, too many failed attempts. Please contact the administrator.');
 
     });
 

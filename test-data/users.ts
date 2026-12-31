@@ -23,3 +23,9 @@ export const invalidlogin = {
     invalidEmailFormat: 'notanemail',
     
 };
+
+export const loginRules ={
+
+   maxFailedAttempts: 3,
+   
+};
